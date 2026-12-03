@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8b451f">
+  <meta name="description" content="Jelajahi hidangan dan minuman tradisional Nusantara di Warung Makan Nusantara.">
+  <title>Warung Makan Nusantara — Cita Rasa Kuliner</title>
+  <style>
+    :root {
+      --brown: #8b451f;
+      --brown-dark: #38251d;
+      --orange: #cb5a1b;
+      --cream: #faf4ed;
+      --cream-deep: #f4eade;
+      --ink: #342923;
+      --muted: #81766f;
+      --white: #fff;
+      --shadow: 0 3px 12px rgb(56 37 29 / 12%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header { height: 62px; background: var(--brown); color: var(--white); }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 18px Georgia, 'Times New Roman', serif; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--orange); font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; }
+    .nav-links a { opacity: .88; transition: opacity .2s; }
+    .nav-links a:hover { opacity: 1; }
+    .menu-toggle { display: none; border: 0; color: white; background: transparent; font-size: 25px; cursor: pointer; }
+
+    .hero { background: var(--cream); padding: 58px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 58px; }
+    .eyebrow { color: var(--orange); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 550px; margin: 12px 0 15px; font: 700 clamp(34px, 4.1vw, 54px)/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; color: var(--brown-dark); }
+    .hero-copy { max-width: 490px; margin-bottom: 23px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 42px; padding: 0 18px; border: 1px solid transparent; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--white); background: var(--orange); }
+    .button-secondary { color: var(--brown); background: var(--white); border-color: #f1e8df; }
+    .hero-image { width: 100%; height: 310px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
+
+    .menu-section { padding: 64px 0 68px; }
+    .section-heading { max-width: 650px; margin: 0 auto 30px; text-align: center; }
+    .section-heading h2 { margin: 9px 0 10px; font: 700 34px/1.15 Georgia, 'Times New Roman', serif; color: var(--brown-dark); }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .filters { min-height: 48px; margin-bottom: 26px; padding: 7px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--cream); border: 1px solid #f0e7de; border-radius: 10px; }
+    .filter-button { padding: 9px 17px; color: var(--ink); background: var(--white); border: 0; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; transition: color .2s, background .2s; }
+    .filter-button:hover, .filter-button[aria-pressed="true"] { color: var(--white); background: var(--brown); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .menu-card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #eee6df; border-radius: 12px; background: var(--cream); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(56 37 29 / 16%); }
+    .menu-card[hidden] { display: none; }
+    .card-image-wrap { position: relative; height: 190px; overflow: hidden; }
+    .card-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .menu-card:hover .card-image { transform: scale(1.04); }
+    .badge { position: absolute; top: 12px; left: 12px; padding: 5px 9px; color: white; background: var(--orange); border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .card-content { flex: 1; padding: 17px 18px 14px; display: flex; flex-direction: column; }
+    .card-category { margin-bottom: 6px; color: var(--orange); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .card-content h3 { margin: 0 0 7px; color: var(--brown-dark); font: 700 19px/1.2 Georgia, 'Times New Roman', serif; }
+    .card-content p { margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .card-bottom { margin-top: auto; padding-top: 11px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #eadfd5; color: var(--muted); font-size: 11px; }
+    .price { color: var(--brown); font-weight: 700; font-size: 13px; }
+
+    .about-section { padding: 58px 0 62px; background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 42px; }
+    .about-image { width: 100%; height: 300px; object-fit: cover; border: 5px solid white; border-radius: 14px; box-shadow: var(--shadow); }
+    .about-copy h2 { margin: 9px 0 14px; color: var(--brown-dark); font: 700 34px/1.16 Georgia, 'Times New Roman', serif; }
+    .about-copy p { margin-bottom: 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .values { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value-card { min-height: 120px; padding: 17px; background: white; border: 1px solid #f0e7de; border-radius: 10px; }
+    .value-icon { width: 30px; height: 30px; margin-bottom: 10px; display: grid; place-items: center; border-radius: 8px; background: #fff0c7; font-size: 16px; }
+    .value-card h3 { margin: 0 0 7px; color: var(--brown); font: 700 15px Georgia, 'Times New Roman', serif; }
+    .value-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+    .site-footer { padding: 35px 0 16px; color: white; background: var(--brown); }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 36px; }
+    .footer-about { max-width: 400px; }
+    .footer-about .brand { margin-bottom: 12px; }
+    .footer-about > p { margin: 0 0 14px; color: rgb(255 255 255 / 82%); font-size: 12px; line-height: 1.6; }
+    .contact-box { width: fit-content; padding: 12px 15px; color: var(--brown-dark); background: #f7e8d9; border-radius: 8px; font-size: 11px; line-height: 1.8; }
+    .contact-box strong { display: block; margin-bottom: 3px; color: var(--orange); font-size: 10px; letter-spacing: .08em; }
+    .contact-box a { display: block; }
+    .footer-nav h3 { margin: 4px 0 13px; color: #ffd37b; font: 700 14px Georgia, 'Times New Roman', serif; }
+    .footer-nav a { display: block; margin: 8px 0; color: rgb(255 255 255 / 85%); font-size: 12px; }
+    .footer-bottom { margin-top: 25px; padding-top: 13px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgb(255 255 255 / 22%); color: rgb(255 255 255 / 76%); font-size: 10px; }
+
+    @media (max-width: 800px) {
+      .hero-grid { gap: 30px; }
+      .hero-image { height: 260px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { gap: 28px; }
+      .about-image { height: 250px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 32px, 480px); }
+      .site-header { height: 58px; }
+      .brand { font-size: 16px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; z-index: 5; top: 58px; left: 0; right: 0; padding: 15px 20px 18px; display: none; flex-direction: column; align-items: flex-start; gap: 16px; background: var(--brown); box-shadow: 0 8px 12px rgb(0 0 0 / 12%); }
+      .nav-links.open { display: flex; }
+      .hero { padding: 38px 0 34px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero h1 { font-size: 38px; }
+      .hero-copy { font-size: 14px; }
+      .hero-image { height: 230px; grid-row: 1; }
+      .section-heading { margin-bottom: 23px; }
+      .section-heading h2, .about-copy h2 { font-size: 29px; }
+      .menu-section { padding: 45px 0; }
+      .filters { justify-content: flex-start; overflow-x: auto; }
+      .filter-button { flex: 0 0 auto; }
+      .menu-grid { grid-template-columns: 1fr; gap: 15px; }
+      .card-image-wrap { height: 205px; }
+      .card-content h3 { font-size: 20px; }
+      .about-section { padding: 40px 0; }
+      .about-image { height: 235px; }
+      .values { margin-top: 25px; grid-template-columns: 1fr; gap: 11px; }
+      .value-card { min-height: auto; display: grid; grid-template-columns: 35px 1fr; column-gap: 10px; }
+      .value-icon { grid-row: span 2; margin: 0; }
+      .value-card h3 { align-self: end; }
+      .footer-top { flex-direction: column; gap: 25px; }
+      .footer-bottom { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true">🍲</span><span>Warung Makan Nusantara</span></a>
+      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#menu">Daftar Menu</a>
+        <a href="#tentang">Tentang Kami</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-grid container">
+        <div>
+          <span class="eyebrow">Hangat, autentik, penuh cerita</span>
+          <h1>Cita Rasa Kuliner Tradisional Indonesia</h1>
+          <p class="hero-copy">Menyajikan beragam hidangan dan jajanan khas nusantara dengan resep warisan dan bahan pilihan berkualitas.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#menu">Lihat Menu Favorit <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#kontak"><span aria-hidden="true">●</span> Buka Setiap Hari</a>
+          </div>
+        </div>
+        <img class="hero-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Hidangan Nusantara tersaji di meja makan" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pilihan makanan dan minuman</span>
+          <h2>Daftar Menu Nusantara</h2>
+          <p>Jelajahi kekayaan rasa dari berbagai daerah di Indonesia. Pilih kategori atau cari hidangan favorit Anda.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter kategori menu">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="filter-button" type="button" data-filter="makanan" aria-pressed="false">Makanan</button>
+          <button class="filter-button" type="button" data-filter="minuman" aria-pressed="false">Minuman</button>
+        </div>
+        <div class="menu-grid" id="menu-grid">
+          <article class="menu-card" data-category="makanan">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Sayuran segar dan pelengkap gado-gado" loading="lazy"><span class="badge">Favorit</span></div>
+            <div class="card-content"><span class="card-category">Makanan</span><h3>Gado-gado<br>Bumbu Kacang</h3><p>Salad sayuran rebus, tahu, tempe, dan telur yang disiram saus kacang gurih dengan taburan kerupuk.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 25.000</span></div></div>
+          </article>
+          <article class="menu-card" data-category="makanan">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Semangkuk hidangan berkuah dengan rempah" loading="lazy"><span class="badge">Khas</span></div>
+            <div class="card-content"><span class="card-category">Makanan</span><h3>Rawon Kuah Legendaris</h3><p>Sup daging dengan kuah hitam kluwek yang kaya rempah, disajikan hangat dengan nasi dan pelengkap.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 27.000</span></div></div>
+          </article>
+          <article class="menu-card" data-category="makanan">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Sajian panggangan berbumbu" loading="lazy"><span class="badge">Populer</span></div>
+            <div class="card-content"><span class="card-category">Makanan</span><h3>Sate Daging Bakar</h3><p>Potongan daging pilihan yang dibakar di atas bara arang hingga matang sempurna, disajikan dengan bumbu kacang.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 32.000</span></div></div>
+          </article>
+          <article class="menu-card" data-category="minuman">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Minuman dingin dengan es dan daun segar" loading="lazy"><span class="badge">Klasik</span></div>
+            <div class="card-content"><span class="card-category">Minuman</span><h3>Es Dawet Ayu</h3><p>Perpaduan cendol lembut, gula jawa, dan santan segar yang manis dan menyegarkan.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 18.000</span></div></div>
+          </article>
+          <article class="menu-card" data-category="minuman">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Teh hangat disajikan dalam cangkir" loading="lazy"><span class="badge">Hangat</span></div>
+            <div class="card-content"><span class="card-category">Minuman</span><h3>Wedang Jahe Rempah</h3><p>Minuman hangat dari jahe bakar dan rempah pilihan, cocok menemani suasana santai.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 10.000</span></div></div>
+          </article>
+          <article class="menu-card" data-category="minuman">
+            <div class="card-image-wrap"><img class="card-image" src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Es teh segar dengan irisan buah" loading="lazy"><span class="badge">Segar</span></div>
+            <div class="card-content"><span class="card-category">Minuman</span><h3>Es Teh Kampul</h3><p>Teh segar dengan sentuhan perasan jeruk yang cerah, pas untuk melepas dahaga.</p><div class="card-bottom"><span>Harga</span><span class="price">Rp 12.000</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="tentang">
+      <div class="container">
+        <div class="about-grid">
+          <img class="about-image" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Aneka rempah pilihan untuk masakan tradisional" loading="lazy">
+          <div class="about-copy"><span class="eyebrow">Tentang Warung Makan Nusantara</span><h2>Melestarikan Kelezatan Dapur Tradisional Indonesia</h2><p>Warung Nusantara menghadirkan kelezatan makanan dan minuman tradisional khas Indonesia yang diracik dari bahan alami pilihan serta resep warisan keluarga.</p><p>Kami menjaga cita rasa autentik setiap hidangan agar tetap hangat, bersih, dan nikmat dinikmati sehari-hari maupun dalam suasana kebersamaan.</p></div>
+        </div>
+        <div class="values">
+          <article class="value-card"><span class="value-icon" aria-hidden="true">🌶️</span><h3>Bahan Segar &amp; Rempah Alami</h3><p>Sayuran, daging, dan rempah pilihan selalu segar setiap pagi untuk cita rasa tradisional.</p></article>
+          <article class="value-card"><span class="value-icon" aria-hidden="true">🍲</span><h3>Resep Warisan Daerah</h3><p>Diolah dengan takaran bumbu khas Solo, Yogyakarta, hingga ragam Nusantara agar cita rasanya tetap autentik.</p></article>
+          <article class="value-card"><span class="value-icon" aria-hidden="true">🍴</span><h3>Kualitas &amp; Kebersihan Terjaga</h3><p>Setiap hidangan disiapkan secara higienis dengan pelayanan hangat dan menyenangkan.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about"><a class="brand" href="#beranda"><span class="brand-mark" aria-hidden="true">🍲</span><span>Warung Makan Nusantara</span></a><p>Menghadirkan kelezatan hidangan dan jajanan tradisional Nusantara yang autentik, hangat, dan penuh kenangan.</p><div class="contact-box"><strong>KONTAK KAMI</strong><a href="tel:+622715550198">☎ &nbsp;+62 271 555-0198</a><a href="mailto:halo@warungnusantara.id">✉ &nbsp;halo@warungnusantara.id</a><span>⌖ &nbsp;Jl. Slamet Riyadi No. 120, Surakarta</span></div></div>
+        <div class="footer-nav"><h3>Navigasi Halaman</h3><a href="#beranda">Beranda</a><a href="#menu">Daftar Menu</a><a href="#tentang">Tentang Kami</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Warung Nusantara. Seluruh Hak Cipta Dilindungi.</span><span>Cita Rasa Asli Indonesia</span></div>
+    </div>
+  </footer>
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const menuCards = document.querySelectorAll('.menu-card');
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        menuCards.forEach((card) => { card.hidden = selected !== 'all' && card.dataset.category !== selected; });
+      });
+    });
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('open', !expanded);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
